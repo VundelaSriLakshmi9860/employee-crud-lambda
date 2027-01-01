@@ -1,0 +1,11 @@
+node_modules/
+.serverless/
+.serverless-offline/
+coverage/
+dynamodb-local/
+dynamodb-local.zip
+*.db
+.env
+.env.*
+.aws/
+*.log

@@ -1,0 +1,64 @@
+service: employee-crud-lambda
+
+frameworkVersion: "4"
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  region: ${opt:region, 'eu-west-1'}
+  stage: ${opt:stage, 'training'}
+  memorySize: 128
+  timeout: 10
+
+  environment:
+    TABLE_NAME: ${self:service}-${sls:stage}-employees
+
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+            - dynamodb:GetItem
+            - dynamodb:Scan
+            - dynamodb:UpdateItem
+            - dynamodb:DeleteItem
+          Resource:
+            - Fn::GetAtt: [EmployeesTable, Arn]
+
+functions:
+  employeeCrud:
+    handler: handler.handler
+    events:
+      - http:
+          path: employees
+          method: post
+      - http:
+          path: employees
+          method: get
+      - http:
+          path: employees/{id}
+          method: get
+      - http:
+          path: employees/{id}
+          method: put
+      - http:
+          path: employees/{id}
+          method: delete
+
+resources:
+  Resources:
+    EmployeesTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.TABLE_NAME}
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
+
+plugins:
+  - serverless-offline

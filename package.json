@@ -1,0 +1,27 @@
+{
+  "name": "employee-crud-lambda",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "lint": "eslint .",
+    "offline": "serverless offline",
+    "deploy": "serverless deploy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1200.0",
+    "@aws-sdk/lib-dynamodb": "^3.1200.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "jest": "^30.5.2",
+    "serverless": "^4.50.0",
+    "serverless-offline": "^14.9.3"
+  }
+}
